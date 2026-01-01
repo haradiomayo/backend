@@ -10,11 +10,11 @@ app.use(cors());
 
 // Database configuration
 const pool = new Pool({
-  host: 'postgresql',
-  port: 5432,
-  database: 'song_recommendations',
-  user: 'root',
-  password: 'root',
+  host: process.env.PGHOST || 'postgresql',
+  port: process.env.PGPORT || 5432,
+  database: process.env.PGDATABASE || 'song_recommendations',
+  user: process.env.PGUSER || 'root',
+  password: process.env.PGPASSWORD || 'root',
 });
 
 // Middleware

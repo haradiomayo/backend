@@ -17,6 +17,28 @@ const pool = new Pool({
   password: process.env.PGPASSWORD || 'root',
 });
 
+// Initialize database table
+const initializeDatabase = async () => {
+  const createTableQuery = `
+    CREATE TABLE IF NOT EXISTS songs (
+      id SERIAL PRIMARY KEY,
+      title TEXT NOT NULL,
+      artist TEXT NOT NULL,
+      recommendation TEXT NOT NULL,
+      created_at TIMESTAMP DEFAULT NOW()
+    );
+  `;
+  try {
+    await pool.query(createTableQuery);
+    console.log('Database table initialized successfully');
+  } catch (err) {
+    console.error('Failed to initialize database table:', err);
+  }
+};
+
+// Initialize database on startup
+initializeDatabase();
+
 // Middleware
 app.use(express.json());
 
